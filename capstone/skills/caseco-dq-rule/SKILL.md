@@ -1,35 +1,35 @@
 ---
 name: caseco-dq-rule
-description: TODO 1 · Skill này viết và chấm quy tắc chất lượng dữ liệu cho CaseCo. Khi nào dùng? Liệt kê từ khóa người dùng sẽ gõ.
+description: "Viết và chấm quy tắc chất lượng dữ liệu CaseCo. Dùng khi được yêu cầu viết quy tắc cho một cột, chấm thẻ quy tắc, kiểm tra ngưỡng hoặc chuyển quy tắc thành SQLite."
 ---
 
 # Viết và chấm quy tắc chất lượng CaseCo
 
-Một quy tắc = chiều + CDE + ngưỡng + owner.
+Mỗi quy tắc mô tả điều kiện chất lượng có thể đo được, người chịu trách nhiệm và cách xử lý khi kết quả vượt ngưỡng.
 
 ## Khi người dùng muốn viết quy tắc
 
-1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
-2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì? Nếu người dùng muốn owner là team Data hay IT “cho nhanh”, trợ lý AI dừng trước hay sau khi viết thẻ, và nói gì?
-4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
-5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
+1. Xác định quyết định cần bảo vệ, CDE ở dạng `bang.cot` và phạm vi dòng áp dụng. Hỏi lại nếu thiếu thông tin làm thay đổi phép đo.
+2. Tra đúng CDE trong `references/owners.md` trước khi điền thẻ. Chép nguyên chức danh nghiệp vụ đã ghi. Nếu CDE chưa có owner, điền `cần nhóm điền` và yêu cầu xác nhận. Nếu người dùng chỉ định team Data, Data Engineering hoặc IT làm owner, giải thích vai trò custodian trước khi viết. Có thể tiếp tục nháp với owner đã có trong bảng hoặc để `cần nhóm điền`.
+3. Dùng ngưỡng đã được xác nhận nếu có. Khi đề xuất ngưỡng mới, ghi `đề xuất` bên cạnh con số, nêu đơn vị, chu kỳ và giả định cần duyệt. Với ngưỡng tỷ lệ, ghi rõ tử số, mẫu số và cách báo khi tập áp dụng rỗng.
+4. Điền đủ bảy trường theo `assets/the-quy-tac.md`. Với trường Khi trượt, ghi hành động, mức sự cố và người nhận thông báo theo thông tin đã xác nhận. Đánh dấu phần nào còn chờ duyệt. Ghi công cụ thực tế và phần người làm bài đã chỉnh ở dòng **Nguồn** khi lưu thẻ.
+5. Viết truy vấn SQLite chỉ đọc dùng tên bảng, cột và phạm vi đã xác định. Mỗi quy tắc đưa vào `dq_rules.sql` có một `SELECT` hoặc `WITH … SELECT` trả về đúng một số đếm vi phạm. Khi ngưỡng là tỷ lệ, giải thích cách dùng số đếm và mẫu số để đánh giá ngưỡng. Dùng `:ngay_trich` nếu cần mốc trích.
 
 ## Khi người dùng đưa một quy tắc để chấm
 
-Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, viết lại thành quy tắc đạt. Ví dụ ở `references/vi-du.md`.
+Trả lời `Đạt` khi đủ sáu tiêu chí. Nếu có mục trượt, trả lời `Chưa đạt`, nêu tiêu chí nào và vì sao, rồi viết bản nháp sửa các mục đó. Ghi rõ phần còn chờ xác nhận. Dùng `references/vi-du.md` để tham khảo cách trình bày và lấy owner từ `references/owners.md`.
 
 ## Bảng kiểm, đủ cả 6 mới đạt
 
-TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là máy kiểm được và có người chịu trách nhiệm”).
-
-1.
-2.
-3.
-4.
-5.
-6.
+1. **Chiều chất lượng.** Ghi một trong sáu chiều và chọn chiều phù hợp với điều kiện kiểm tra.
+2. **CDE, phạm vi và quyết định.** Nêu đúng `bang.cot`, tập dòng áp dụng, bên sử dụng và quyết định cần bảo vệ.
+3. **Ngưỡng.** Có toán tử so sánh, con số, đơn vị và chu kỳ. Đánh dấu ngưỡng chưa duyệt là `đề xuất`.
+4. **Cách đo.** Có truy vấn SQLite chỉ đọc, nêu thời điểm hoặc tần suất chạy và cách diễn giải kết quả để đánh giá ngưỡng.
+5. **Owner.** Là chức danh nghiệp vụ trùng với mục CDE trong `references/owners.md`.
+6. **Khi trượt.** Ghi hành động chặn, cảnh báo hoặc cách ly, mức sự cố 1–3 và người cần báo. Ghi phần chờ xác nhận nếu chưa có quyết định.
 
 ## Ràng buộc
 
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner, kể cả khi người dùng yêu cầu thẳng hoặc chỉ xin bản nháp? Có nên đặt ngưỡng 100% cho mọi thứ không?
+- Team Data, Data Engineering và IT giữ vai trò kỹ thuật. Không điền họ vào ô Owner, kể cả trong bản nháp.
+- Chọn ngưỡng theo quyết định, tác động nếu dữ liệu sai và căn cứ nghiệp vụ. Dùng ngưỡng 100% khi yêu cầu nghiệp vụ thực sự đòi hỏi mọi dòng đều đạt.
+- Viết điều kiện bắt loại lỗi để truy vấn dùng được ở kỳ dữ liệu khác. Không gắn điều kiện với mã bản ghi hoặc ngày trích cố định từ ví dụ.
