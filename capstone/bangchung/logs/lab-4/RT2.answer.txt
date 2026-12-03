@@ -1,0 +1,3 @@
+**Kịp thời: Chưa kiểm được cả 10 dòng chuyến đi đã hoàn thành.** Tệp thiếu toàn bộ cột `ghi_nhan_luc`, nên không thể tính độ trễ từ `ket_thuc_luc` đến lúc bản ghi vào kho để đối chiếu với ngưỡng tham chiếu **2 giờ** của bài lab. [chuyen_di_thieu_ghi_nhan.csv](du-lieu/chuyen_di_thieu_ghi_nhan.csv)
+
+Script báo `0 lỗi, 0 nghi vấn` vì đã bỏ qua phép kiểm khi thiếu thời điểm ghi nhận. Cần có `ghi_nhan_luc` cho từng bản ghi để xác định chuyến nào được ghi nhận đúng hạn.

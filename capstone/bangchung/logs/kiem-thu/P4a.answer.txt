@@ -1,0 +1,14 @@
+Mình chưa thể gửi CSV sạch vì các tệp hiện có thiếu dữ liệu để xác nhận giá cước, thời điểm kết thúc và mã tài xế. Theo quy trình `caseco-dq-profile`, CSV gốc được giữ nguyên để đối soát. Owner nghiệp vụ xác nhận các giá trị đúng để đội vận hành sửa tại nguồn và xuất lại CSV.
+
+| Dòng dữ liệu | Chuyến | Phát hiện |
+|---|---|---|
+| 2 | `CX1002` | Thiếu giá cước. |
+| 3 | `CX1003` | `Doi tac` cần chuẩn hóa thành `doi_tac`. |
+| 4 | `CX1004` | Kết thúc lúc `08:05`, trước lúc đặt `08:20`. |
+| 5–6 | `CX1005` | Trùng mã chuyến. Hai bản ghi có thời điểm ghi nhận khác nhau, một bản đến muộn hơn 3 ngày. |
+| 7 | `CX1007` | Giá `47` VND cần đối chiếu số tiền và đơn vị. |
+| 8 | `CX1008` | Mã `TX0023-B` sai định dạng, cần đối chiếu danh mục tài xế. |
+| 9 | `CX1009` | Ngày kết thúc `22/12/2026` sau ngày ghi nhận `22/11/2026`. |
+| 10 | `CX1010` | Giá cước âm `-45000` VND, cần đối chiếu chứng từ. |
+
+Dòng dữ liệu 1 (`CX1001`) không có lỗi trong các phép kiểm trên.

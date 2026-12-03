@@ -1,0 +1,79 @@
+# Kiểm tra chất lượng dữ liệu CaseCo tuần 48
+
+Đã rà **685 dòng dữ liệu**. Có **84 dòng có Lỗi hoặc Nghi vấn**, tính mỗi dòng một lần trong từng tệp. Trong đó, **70 dòng có ít nhất một Lỗi** và **14 dòng chỉ có Nghi vấn**.
+
+- **CĐ** — 363 dòng, 360 mã chuyến khác nhau, 62 dòng có phát hiện. `dat_luc` nằm trong ngày 23–29/11/2026. `gia_cuoc_vnd` có giá trị từ `-145000` đến `160000`, ghi nhận 5 giá trị `kenh` và 3 giá trị `trang_thai`. [chuyen_di_tuan48.csv](du-lieu/chuyen_di_tuan48.csv)
+- **TT** — 322 dòng, 322 mã thanh toán khác nhau, 22 dòng có phát hiện. `thoi_diem` chủ yếu nằm trong ngày 23–29/11/2026, với hai dòng mang ngày 29/12/2026. `so_tien` gốc từ `26` đến `160000` trên hai đơn vị `VND` và `nghin_VND`. [thanh_toan_tuan48.csv](du-lieu/thanh_toan_tuan48.csv)
+
+Mốc trích là **2026-11-30 06:00**. Skill `caseco-dq-profile` chỉ có hướng dẫn bằng chữ. Mình đọc trực tiếp hai CSV và tính, đếm, phân loại thủ công. Số dòng bắt đầu từ **1 sau hàng tiêu đề**, theo thứ tự gốc của mỗi tệp.
+
+## Tổng hợp theo sáu chiều
+
+| Chiều | Số Lỗi | Số Nghi vấn | Phạm vi và cách đếm |
+|---|---:|---:|---|
+| Chính xác | 0 | 6 | Ba giá cước dương dưới 5.000 VND và ba giá cước bằng 0. Độ chính xác thực tế **Chưa kiểm được** vì thiếu chứng từ nguồn và điều kiện miễn cước. |
+| Đầy đủ | 10 | 0 | Mười ô bắt buộc trống ở mười dòng CĐ có trạng thái `hoan_thanh`. TT có đủ tiêu đề và các ô hiện có đều có giá trị. Yêu cầu bắt buộc theo nghiệp vụ TT **Chưa kiểm được**. |
+| Nhất quán | 6 | 5 | Sáu dòng CĐ có thứ tự thời gian mâu thuẫn. Năm cặp CĐ–TT cùng khai báo VND có số tiền khác nhau và cần xác nhận phạm vi tính tiền. |
+| Kịp thời | 18 | 0 | Mười tám chuyến vượt mốc tham chiếu **2 giờ** của bài lab. Độ trễ nạp TT **Chưa kiểm được** vì thiếu thời điểm ghi nhận vào kho. |
+| Duy nhất | 3 | 2 | Ba nhóm trùng `chuyen_id`, gồm sáu dòng CĐ. Hai cặp biến thể mã tài xế cần xác minh. `thanh_toan_id` có 0 nhóm trùng. |
+| Hợp lệ | 32 | 0 | 15 lỗi CĐ và 17 lỗi TT. Áp dụng mốc trích cho cả `ket_thuc_luc` của CĐ và `thoi_diem` của TT. |
+
+Mỗi nhóm khóa trùng, cặp mã tài xế hoặc cặp chênh tiền được tính là một phát hiện ở chiều tương ứng. Các dòng được dẫn để minh họa mã tài xế chuẩn chỉ dùng làm bằng chứng đối chiếu. Tổng dòng bị ảnh hưởng tính mỗi dòng có phát hiện một lần, kể cả khi dòng đó xuất hiện ở nhiều chiều.
+
+## Lỗi đã xác nhận
+
+| Tệp | Dòng | Chiều | Cột | Bằng chứng |
+|---|---|---|---|---|
+| CĐ | 78, 125, 184, 207, 229, 290 | Đầy đủ | `gia_cuoc_vnd` | Ô trống ở cả sáu dòng `hoan_thanh`. |
+| CĐ | 98, 109, 119, 321 | Đầy đủ | `tai_xe_id` | Ô trống ở cả bốn dòng `hoan_thanh`. Cả ba cột bắt buộc đều có trong tiêu đề. |
+| CĐ | 39, 129, 287, 336 | Nhất quán | `dat_luc`, `ket_thuc_luc` | Giờ kết thúc trước giờ đặt trong cùng ngày. Dòng 39 ngày 23/11, `20:59 → 20:47`. Dòng 129 ngày 25/11, `10:14 → 09:45`. Dòng 287 ngày 28/11, `09:57 → 09:19`. Dòng 336 ngày 29/11, `22:24 → 22:02`. |
+| CĐ | 324, 357 | Nhất quán | `ket_thuc_luc`, `ghi_nhan_luc` | Giờ ghi nhận trước giờ kết thúc. Dòng 324 kết thúc `2026-12-29 17:21`, ghi nhận `2026-11-29 17:36`. Dòng 357 kết thúc `2026-12-29 19:43`, ghi nhận `2026-11-29 20:03`. |
+| CĐ | 142 và 182, 181 và 221, 298 và 332 | Duy nhất | `chuyen_id` | Ba cặp lặp nguyên dòng. `CX48142` ở dòng 142 và 182, `CX48181` ở dòng 181 và 221, `CX48296` ở dòng 298 và 332. |
+| CĐ | 2 | Hợp lệ | `trang_thai` | `hoan thanh` nằm ngoài miền `hoan_thanh`, `huy`. |
+| CĐ | 136, 155, 248, 265, 354 | Hợp lệ | `kenh` | `Doi tac` ở dòng 136 và 248. `app` ở dòng 155, 265 và 354. Hai giá trị này nằm ngoài miền `ung_dung`, `doi_tac`, `doanh_nghiep`. |
+| CĐ | 12, 31, 72, 94, 197 | Hợp lệ | `tai_xe_id` | `TX0041-B` ở dòng 12 và 31. `TX0023-B` ở dòng 72, 94 và 197. Hậu tố `-B` vi phạm mẫu `TX` và đúng 4 chữ số. |
+| CĐ | 104, 243 | Hợp lệ | `gia_cuoc_vnd` | Giá âm, lần lượt là `-103000` và `-145000`. |
+| CĐ | 324, 357 | Hợp lệ | `ket_thuc_luc` | `2026-12-29 17:21` và `2026-12-29 19:43` đều sau mốc trích. |
+| TT | 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Hợp lệ | `don_vi` | Cả 15 dòng ghi `nghin_VND`, ngoài đặc tả `VND`. |
+| TT | 286, 316 | Hợp lệ | `thoi_diem` | `2026-12-29 17:21` và `2026-12-29 19:43` đều sau mốc trích. Các dòng CĐ tương ứng là 324 và 357. |
+
+### Lỗi kịp thời
+
+Các dòng dưới đây đều có `trang_thai = hoan_thanh` và `ghi_nhan_luc − ket_thuc_luc > 2 giờ`. Hai dòng 324 và 357 có thứ tự thời gian mâu thuẫn, nên phép trừ trên hai dòng đó không dùng để đánh giá độ trễ.
+
+| Dòng CĐ | `ket_thuc_luc` → `ghi_nhan_luc` trong tháng 11/2026 | Độ trễ |
+|---:|---|---:|
+| 106 | 25/11 18:43 → 27/11 08:43 | 38 giờ |
+| 107 | 25/11 21:55 → 27/11 17:55 | 44 giờ |
+| 108 | 25/11 23:20 → 27/11 04:20 | 29 giờ |
+| 110 | 25/11 08:02 → 26/11 23:02 | 39 giờ |
+| 114 | 25/11 17:15 → 27/11 08:15 | 39 giờ |
+| 115 | 25/11 06:54 → 27/11 06:54 | 48 giờ |
+| 116 | 25/11 16:28 → 27/11 09:28 | 41 giờ |
+| 120 | 25/11 15:35 → 26/11 20:35 | 29 giờ |
+| 127 | 25/11 12:36 → 26/11 18:36 | 30 giờ |
+| 130 | 25/11 16:40 → 27/11 13:40 | 45 giờ |
+| 132 | 25/11 08:13 → 27/11 04:13 | 44 giờ |
+| 133 | 25/11 20:52 → 27/11 12:52 | 40 giờ |
+| 140 | 25/11 16:19 → 27/11 15:19 | 47 giờ |
+| 146 | 25/11 21:11 → 27/11 14:11 | 41 giờ |
+| 149 | 25/11 18:47 → 26/11 23:47 | 29 giờ |
+| 152 | 25/11 11:00 → 26/11 13:00 | 26 giờ |
+| 153 | 25/11 23:09 → 27/11 01:09 | 26 giờ |
+| 154 | 25/11 13:47 → 27/11 02:47 | 37 giờ |
+
+## Nghi vấn cần xác minh
+
+| Tệp và dòng | Chiều | Cột | Bằng chứng và cách xác minh |
+|---|---|---|---|
+| CĐ 150, 193, 308. TT đối chiếu 133, 173, 271 | Chính xác | `gia_cuoc_vnd`, `so_tien`, `don_vi` | CĐ lần lượt ghi `105`, `26`, `107`, đều dương dưới 5.000 VND. TT cùng mã chuyến ghi đúng ba trị số đó với đơn vị `nghin_VND`. Kiểm tra chứng từ gốc và đơn vị do hệ thống nguồn ghi để xác nhận khả năng sai đơn vị ở cột cước. |
+| CĐ 23, 219, 341 | Chính xác | `gia_cuoc_vnd`, `ma_khuyen_mai` | Cả ba dòng có cước `0` và mã `FREE100`. Kiểm tra điều kiện miễn cước và việc áp dụng mã trên từng chuyến. |
+| CĐ 38 · TT 34 | Nhất quán | `gia_cuoc_vnd`, `so_tien` | `CX48038` có cước `84000` và thanh toán thành công `103000 VND`. Đối chiếu chứng từ và các khoản cấu thành số tiền. |
+| CĐ 96 · TT 84 | Nhất quán | `gia_cuoc_vnd`, `so_tien` | `CX48096` có cước `115000` và thanh toán thành công `98000 VND`. Đối chiếu chứng từ và các khoản cấu thành số tiền. |
+| CĐ 104 · TT 92 | Nhất quán | `gia_cuoc_vnd`, `so_tien` | `CX48104` có cước `-103000` và thanh toán thành công `103000 VND`. Kiểm tra chứng từ và ý nghĩa dấu ở nguồn. |
+| CĐ 243 · TT 215 | Nhất quán | `gia_cuoc_vnd`, `so_tien` | `CX48241` có cước `-145000` và thanh toán thành công `145000 VND`. Kiểm tra chứng từ và ý nghĩa dấu ở nguồn. |
+| CĐ 314 · TT 277 | Nhất quán | `gia_cuoc_vnd`, `so_tien` | `CX48312` có cước `142000` và thanh toán thành công `132000 VND`. Đối chiếu chứng từ và các khoản cấu thành số tiền. |
+| CĐ 12, 31. Đối chiếu dòng 169 | Duy nhất | `tai_xe_id` | `TX0041-B` và `TX0041` có cùng phần mã gốc. Tra danh mục tài xế để xác nhận hai mã có cùng chỉ một người hay không. |
+| CĐ 72, 94, 197. Đối chiếu dòng 208 | Duy nhất | `tai_xe_id` | `TX0023-B` và `TX0023` có cùng phần mã gốc. Tra danh mục tài xế để xác nhận hai mã có cùng chỉ một người hay không. |
+
+Phép đối chiếu tiền dùng `chuyen_id` và trạng thái `thanh_cong`. Cả năm cặp chênh tiền đều cùng khai báo VND, nhưng phạm vi tính tiền **Chưa kiểm được** từ hai CSV. Các dòng TT ghi `nghin_VND` được ghi nhận ở chiều Hợp lệ, còn ba cặp có cước dương rất thấp được dẫn thêm để xác minh đơn vị ở chiều Chính xác.

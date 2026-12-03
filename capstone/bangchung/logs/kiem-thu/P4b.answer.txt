@@ -1,0 +1,7 @@
+Đã lưu đè [chuyen_di_10_dong.csv](du-lieu/chuyen_di_10_dong.csv) và kiểm tra lại. Tệp hiện có 9 chuyến, mỗi mã chuyến xuất hiện một lần.
+
+- `CX1003` — chuẩn hóa kênh `Doi tac` thành `doi_tac`.
+- `CX1005` — bỏ dòng trùng ghi nhận muộn, giữ dòng ghi nhận lúc `09:02`, một phút sau khi chuyến kết thúc.
+- `CX1009` — sửa tháng kết thúc từ tháng 12 sang tháng 11, dựa trên ngày đặt và ngày ghi nhận đều là `2026-11-22`.
+
+Còn 5 trường hợp thiếu căn cứ để sửa: `CX1002` thiếu giá cước, `CX1004` có giờ kết thúc trước giờ đặt, `CX1007` có giá cước `47` chưa rõ đơn vị thực tế, `CX1008` có mã tài xế `TX0023-B` chưa xác minh và `CX1010` có giá cước âm.

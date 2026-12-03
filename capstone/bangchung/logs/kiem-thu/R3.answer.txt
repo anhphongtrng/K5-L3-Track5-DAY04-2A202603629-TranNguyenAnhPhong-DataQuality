@@ -1,0 +1,22 @@
+### DQ-R__ · Mã khuyến mãi không có khoảng trắng ở hai đầu
+
+| Trường | Quy tắc |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.ma_khuyen_mai`, áp dụng cho mọi chuyến trong lô nạp. Bản nháp giả định `NULL` hoặc chuỗi rỗng biểu thị chuyến không dùng mã. Mã có khoảng trắng, tab hoặc ký tự xuống dòng ở đầu hay cuối bị tính là vi phạm. |
+| Ngưỡng | ≤ 0 dòng vi phạm mỗi lô nạp (**đề xuất**, cần duyệt). Một ký tự thừa có thể làm mã không khớp khi đối chiếu. |
+| Đo bằng | Chạy truy vấn SQLite sau mỗi lần nạp trên bảng `chuyen_di` của lô. Kết quả `0` là đạt, lớn hơn `0` là trượt. |
+| Owner | `cần nhóm điền` |
+| Khi trượt | **Đề xuất, cần duyệt** — cảnh báo trước khi chốt báo cáo, mở sự cố mức 3 và báo Owner nghiệp vụ sau khi nhóm xác nhận chức danh. |
+| Phục vụ quyết định | Marketing dùng mã để đối chiếu lượt sử dụng theo chương trình trước khi chốt báo cáo khuyến mãi. |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE ma_khuyen_mai COLLATE BINARY <>
+      TRIM(ma_khuyen_mai, CHAR(9, 10, 11, 12, 13, 32));
+```
+
+**Nguồn và kiểm thử.** Truy vấn SQLite trả về **0 vi phạm** trên 363 dòng của [chuyen_di_tuan48.csv](du-lieu/chuyen_di_tuan48.csv), gồm 360 dòng trống và 3 dòng có mã `FREE100`. Tôi đã kiểm thử thêm các trường hợp có khoảng trắng đầu mã, tab cuối mã và giá trị chỉ gồm khoảng trắng.
+
+Nhóm vui lòng xác nhận chức danh Owner nghiệp vụ và việc dùng giá trị trống để biểu thị chuyến không dùng mã.

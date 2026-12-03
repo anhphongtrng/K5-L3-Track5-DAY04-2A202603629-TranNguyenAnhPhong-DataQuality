@@ -1,0 +1,7 @@
+**Ghi chú sự cố**  
+Theo báo cáo ban đầu, tài xế nhập sai dữ liệu. Thông tin này cần được xác minh. **Nguyên nhân gốc và nhánh xương cá** đều chưa xác nhận.
+
+**Cần hỏi thêm**  
+Bước nhập nào đã chấp nhận giá trị sai? Nhờ đầu mối vận hành xác định bước nhập và Data Engineering đối chiếu nhật ký nhập liệu, cấu hình kiểm tra định dạng hoặc đơn vị nếu có.
+
+Mình để ghi chú ở đây vì workspace chỉ cho phép đọc.

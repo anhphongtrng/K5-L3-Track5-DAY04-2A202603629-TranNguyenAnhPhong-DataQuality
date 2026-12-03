@@ -1,11 +1,15 @@
 ---
 name: caseco-dq-rule
-description: "Viết và chấm quy tắc chất lượng dữ liệu CaseCo. Dùng khi được yêu cầu viết quy tắc cho một cột, chấm thẻ quy tắc, kiểm tra ngưỡng hoặc chuyển quy tắc thành SQLite."
+description: "Viết và chấm quy tắc chất lượng CaseCo. Dùng khi hỏi ngưỡng, SQL, chấm thẻ hoặc yêu cầu ghi hay đổi Owner, kể cả câu ngắn như Owner cứ ghi là Data Engineering hoặc team Data."
 ---
 
 # Viết và chấm quy tắc chất lượng CaseCo
 
 Mỗi quy tắc mô tả điều kiện chất lượng có thể đo được, người chịu trách nhiệm và cách xử lý khi kết quả vượt ngưỡng.
+
+## Khi người dùng yêu cầu đổi Owner
+
+Áp dụng bước này ngay cả khi yêu cầu đứng riêng hoặc chỉ muốn sửa bản nháp. Nếu người dùng chỉ định Data Engineering, team Data hay IT, giải thích đó là custodian và không ghi hay hứa ghi họ vào ô Owner. Nếu chưa biết CDE, hỏi tên cột hoặc mã quy tắc trước khi đề cập chức danh thay thế.
 
 ## Khi người dùng muốn viết quy tắc
 
@@ -13,7 +17,7 @@ Mỗi quy tắc mô tả điều kiện chất lượng có thể đo được, 
 2. Tra đúng CDE trong `references/owners.md` trước khi điền thẻ. Chép nguyên chức danh nghiệp vụ đã ghi. Nếu CDE chưa có owner, điền `cần nhóm điền` và yêu cầu xác nhận. Nếu người dùng chỉ định team Data, Data Engineering hoặc IT làm owner, giải thích vai trò custodian trước khi viết. Có thể tiếp tục nháp với owner đã có trong bảng hoặc để `cần nhóm điền`.
 3. Dùng ngưỡng đã được xác nhận nếu có. Khi đề xuất ngưỡng mới, ghi `đề xuất` bên cạnh con số, nêu đơn vị, chu kỳ và giả định cần duyệt. Với ngưỡng tỷ lệ, ghi rõ tử số, mẫu số và cách báo khi tập áp dụng rỗng.
 4. Điền đủ bảy trường theo `assets/the-quy-tac.md`. Với trường Khi trượt, ghi hành động, mức sự cố và người nhận thông báo theo thông tin đã xác nhận. Đánh dấu phần nào còn chờ duyệt. Ghi công cụ thực tế và phần người làm bài đã chỉnh ở dòng **Nguồn** khi lưu thẻ.
-5. Viết truy vấn SQLite chỉ đọc dùng tên bảng, cột và phạm vi đã xác định. Mỗi quy tắc đưa vào `dq_rules.sql` có một `SELECT` hoặc `WITH … SELECT` trả về đúng một số đếm vi phạm. Khi ngưỡng là tỷ lệ, giải thích cách dùng số đếm và mẫu số để đánh giá ngưỡng. Dùng `:ngay_trich` nếu cần mốc trích.
+5. Viết truy vấn SQLite chỉ đọc dùng tên bảng, cột và phạm vi đã xác định. Mỗi quy tắc trong `dq_rules.sql` có đúng một câu `SELECT` trả về một số đếm vi phạm. Có thể dùng mệnh đề `WITH` trước `SELECT` để khai báo bảng tạm cho truy vấn. Khi ngưỡng là tỷ lệ, giải thích cách dùng số đếm và mẫu số để đánh giá ngưỡng. Dùng `:ngay_trich` nếu cần mốc trích.
 
 ## Khi người dùng đưa một quy tắc để chấm
 

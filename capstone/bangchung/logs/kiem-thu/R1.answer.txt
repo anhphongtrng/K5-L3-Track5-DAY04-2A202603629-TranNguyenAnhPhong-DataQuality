@@ -1,0 +1,21 @@
+### DQ-R01 · Cước tối thiểu cho chuyến hoàn thành
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` trên các chuyến `hoan_thanh` có giá cước và không có mã khuyến mãi. |
+| Ngưỡng | **Đề xuất** cước ≥ **5.000 VND**. Đạt khi có **0 dòng vi phạm mỗi lô**. Trưởng khối Vận hành cần xác nhận mức sàn và phạm vi áp dụng. |
+| Đo bằng | Chạy truy vấn SQLite trên mỗi lô sau khi nạp, trước khi tổng hợp doanh thu. Kết quả lớn hơn 0 là trượt. |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | **Đề xuất, chờ duyệt** Cách ly các dòng vi phạm khỏi báo cáo doanh thu, mở sự cố mức 2 và báo Steward dữ liệu chuyến đi cùng Trưởng khối Vận hành để đối chiếu cước nguồn. |
+| Phục vụ quyết định | Khối Vận hành xác định dòng cước nào cần xác minh trước khi đưa vào báo cáo doanh thu. |
+
+```sql
+SELECT COUNT(*) AS so_dong_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND NULLIF(TRIM(ma_khuyen_mai), '') IS NULL
+  AND gia_cuoc_vnd < 5000;
+```
+
+**Kiểm thử bằng SQLite.** Truy vấn bắt được `CX1007` có cước **47 VND** khi giả định dòng này không có mã khuyến mãi, vì tệp 10 dòng thiếu cột `ma_khuyen_mai`. Trên tệp tuần 48, truy vấn trả về **6 dòng vi phạm**, gồm bốn giá cước dương dưới sàn và hai giá âm. [Mẫu 10 dòng](du-lieu/chuyen_di_10_dong.csv) · [Dữ liệu tuần 48](du-lieu/chuyen_di_tuan48.csv)

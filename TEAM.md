@@ -29,7 +29,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @anhphongtrng
 
-- **Phần tôi đã đóng góp**
-- **Điều tôi học được**
+- **Phần tôi đã đóng góp** — Tôi đối chiếu phiếu săn lỗi 10 dòng với bạn chấm chéo và chốt giữ giá cước 47 ở mức Nghi vấn để xác minh số tiền và đơn vị.
+- **Điều tôi học được** — Tôi học cách phân biệt lỗi đã có bằng chứng vi phạm quy tắc với giá trị bất thường còn cần đối chiếu chứng từ hoặc dữ liệu nguồn.
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.

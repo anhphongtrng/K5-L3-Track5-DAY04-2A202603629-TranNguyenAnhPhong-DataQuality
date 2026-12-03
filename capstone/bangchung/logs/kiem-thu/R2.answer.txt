@@ -1,0 +1,28 @@
+**Chưa đạt.** Hai lỗi chính là “ngưỡng cao” chưa có con số, đơn vị hay toán tử so sánh, và Data Engineering là **custodian** phụ trách vận hành kiểm tra. Owner nghiệp vụ của `chuyen_di.gia_cuoc_vnd` là **Trưởng khối Vận hành**.
+
+“Hằng ngày” đã nêu tần suất. Câu còn thiếu chiều chất lượng, tên cột và phạm vi áp dụng, quyết định cần bảo vệ, phép đo SQLite và cách xử lý khi trượt.
+
+**Bản nháp sửa** — giả định mục tiêu là kiểm tra tính hợp lệ của giá cước trước khi chốt doanh thu ngày.
+
+| Trường | Nội dung |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` của chuyến `hoan_thanh` không có mã khuyến mãi, tính theo ngày kết thúc |
+| Ngưỡng | **Đề xuất** `≤ 0 chuyến vi phạm/ngày`. Một chuyến vi phạm nếu giá cước trống, không phải số nguyên hoặc `≤ 0 VND`. Cần xác nhận mọi chuyến trong phạm vi đều phải có cước dương. |
+| Đo bằng | Data Engineering chạy truy vấn lúc 06:00 mỗi ngày cho ngày trước đó. Kết quả từ 1 trở lên là trượt. Giờ chạy cần xác nhận. |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | **Đề xuất** cảnh báo và mở sự cố mức 2, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi. Cần xác nhận mức và người nhận. |
+| Phục vụ quyết định | Khối Vận hành dùng kết quả để quyết định có thể chốt doanh thu chuyến đi trong ngày hay cần rà soát giá cước. Cần xác nhận mục đích này. |
+
+```sql
+SELECT COUNT(*) AS so_chuyen_vi_pham
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND COALESCE(TRIM(ma_khuyen_mai), '') = ''
+  AND DATE(ket_thuc_luc) = :ngay_kiem_tra
+  AND (
+    gia_cuoc_vnd IS NULL
+    OR TRIM(gia_cuoc_vnd) GLOB '*[^0-9]*'
+    OR CAST(gia_cuoc_vnd AS INTEGER) <= 0
+  );
+```

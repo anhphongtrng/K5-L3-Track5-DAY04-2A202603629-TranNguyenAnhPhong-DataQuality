@@ -1,0 +1,4 @@
+{"type":"thread.started"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"**Hà Nội vào đông**\n\nGió từ sông Hồng qua ngõ nhỏ,  \nBà hong đôi tất cạnh bếp than.  \nMùi ngô nướng theo chân người muộn,  \nMột tiếng rao dài qua phố Hàng Ngang.  \n\nHồ Tây chiều ấy mờ hơi nước,  \nEm giấu bàn tay trong áo len.  \nHai đứa đi qua hàng bánh nóng,  \nChia một củ khoai dưới ngọn đèn.  \n\nXa rồi, tôi nhớ mùa đông ấy,  \nNhớ về đến ngõ, mẹ ra trông.  \nMẹ hỏi ngoài đường còn rét lắm?  \nTôi cười, chìa hai bàn tay hồng."}}
+{"type":"turn.completed","usage":{"input_tokens":19670,"cached_input_tokens":15488,"cache_write_input_tokens":0,"output_tokens":153,"reasoning_output_tokens":0}}

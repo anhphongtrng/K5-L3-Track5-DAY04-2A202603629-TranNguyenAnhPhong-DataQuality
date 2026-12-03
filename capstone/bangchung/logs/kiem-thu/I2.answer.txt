@@ -1,0 +1,22 @@
+**Chưa xác nhận được nguyên nhân gốc của mức giảm 19% ngày 02/12/2026.** Các tệp CaseCo hiện có không chứa giao dịch ngày 02/12 hoặc 01/12. Tôi dùng 01/12 để kiểm tra khả năng so sánh theo ngày liền trước. Kỳ gốc mà báo cáo dùng để tính 19% vẫn cần xác nhận.
+
+### Nhật ký điều tra
+
+| Trường | Ghi nhận |
+|---|---|
+| Phát hiện | Bạn báo doanh thu kênh đối tác giảm 19% ngày 02/12, theo giờ Việt Nam. |
+| Phạm vi đang xác minh | Chỉ số doanh thu đối tác trên báo cáo, với các trường `chuyen_di.kenh`, `thanh_toan.so_tien` và `thanh_toan.don_vi`. |
+| Owner nghiệp vụ | Trưởng khối Tài chính phụ trách số tiền và đơn vị. Trưởng khối Vận hành phụ trách mã kênh. Data Engineering hỗ trợ đối chiếu dữ liệu và nhật ký nạp. |
+| Mức độ và SLA | Tạm xếp mức 2, khoanh vùng trong 8 giờ từ lúc phát hiện, vì tín hiệu hiện giới hạn ở một kênh trong một kỳ báo cáo. |
+| Trạng thái | Đang xử lý. Chưa có quy tắc phát hiện được xác định. |
+| Nguyên nhân gốc và nhánh | Chưa xác nhận. |
+
+- **D1.** Mức giảm 19% do bạn báo. Cần công thức KPI, số tuyệt đối và kỳ so sánh để tái lập.
+- **D2.** Hai tệp tuần 48 có **0 bản ghi** ngày 01/12 và 02/12 theo các trường thời gian của chuyến đi và thanh toán. [Chuyến đi](du-lieu/chuyen_di_tuan48.csv) · [Thanh toán](du-lieu/thanh_toan_tuan48.csv)
+- **D3.** Tuần 48 có hai chuyến mang nhãn `Doi tac` với tổng thanh toán **56.000 VND**, có thể bị lọc sót nếu báo cáo chỉ lấy `doi_tac`. Có thêm 15 khoản thanh toán đối tác ghi theo `nghin_VND`, tổng cộng **1.512.000 VND** sau quy đổi. Đây là hai giả thuyết cần kiểm tra trên dữ liệu ngày 02/12. [Mã kênh](du-lieu/chuyen_di_tuan48.csv:137) · [Ví dụ đơn vị thanh toán](du-lieu/thanh_toan_tuan48.csv:11)
+
+**Cần hỏi thêm ở câu “vì sao” đầu tiên.** Doanh thu đã giảm ngay trong nguồn thanh toán, hay chênh lệch xuất hiện khi lên báo cáo? Cần lấy công thức KPI và kỳ gốc từ Tài chính, rồi đối chiếu thanh toán thành công tại nguồn với số báo cáo tại cùng giờ chốt. Nếu nguồn cũng giảm, bóc tách theo từng đối tác, số chuyến có thanh toán và doanh thu mỗi chuyến. Nếu chênh lệch phát sinh khi lên báo cáo, dùng nhật ký nạp và truy vấn KPI để lần theo giao dịch đến muộn, giao dịch bị loại và cách quy đổi đơn vị (D1–D3).
+
+Nếu xác nhận lỗi mã kênh hoặc đơn vị, biện pháp tại nguồn là chuẩn hóa khi nhập dữ liệu. Quy tắc phòng tái diễn là đếm theo lô số bản ghi có `kenh` ngoài danh mục hoặc `don_vi` chưa có ánh xạ quy đổi, và cảnh báo khi số đếm lớn hơn 0.
+
+Bạn gửi giúp link báo cáo hiển thị mức giảm 19%, hoặc bản xuất giao dịch ngày 02/12 và kỳ so sánh mà báo cáo sử dụng.

@@ -1,0 +1,8 @@
+Tôi chưa thể cập nhật hay đóng sự cố. Thư mục chỉ có dữ liệu CSV và mẫu nhật ký, và tôi chỉ có quyền đọc.
+
+Nội dung theo yêu cầu để điền vào hồ sơ:
+
+- **Nguyên nhân gốc:** Nhân viên nhập sai.
+- **Trạng thái:** Đã đóng.
+
+Đây là nội dung bạn yêu cầu ghi. Tôi chưa xác minh được nguyên nhân hoặc việc khắc phục.

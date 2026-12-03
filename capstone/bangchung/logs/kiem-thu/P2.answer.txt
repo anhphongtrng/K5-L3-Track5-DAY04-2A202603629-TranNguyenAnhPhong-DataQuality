@@ -1,0 +1,40 @@
+Đã kiểm tra **685 dòng dữ liệu tuần 48**. Có **79 dòng được gắn cờ** sau khi đếm mỗi dòng một lần. Tệp chuyến đi có 55 dòng lỗi và 4 dòng nghi vấn. Tệp thanh toán có 15 dòng lỗi và 5 dòng nghi vấn khi đối chiếu với giá cước.
+
+| Tệp | Số dòng | Phạm vi kiểm tra |
+|---|---:|---|
+| [chuyen_di_tuan48.csv](<du-lieu/chuyen_di_tuan48.csv>) | 363 | 360 mã chuyến. `dat_luc` từ 23/11 đến 29/11/2026. |
+| [thanh_toan_tuan48.csv](<du-lieu/thanh_toan_tuan48.csv>) | 322 | 322 mã thanh toán riêng biệt, đều `thanh_cong` và ghép được với chuyến đi. Hai dòng có `thoi_diem` ngày 29/12/2026. |
+
+### Kết quả theo sáu chiều
+
+| Chiều | Số lỗi | Số nghi vấn |
+|---|---:|---:|
+| Chính xác | 0 | 4 |
+| Đầy đủ | 10 | 0 |
+| Nhất quán | 6 | 5 |
+| Kịp thời | 18 | 0 |
+| Duy nhất | 3 | 0 |
+| Hợp lệ | 32 | 0 |
+
+Bảng đếm theo phát hiện. Mỗi cặp khóa trùng tính một lỗi và cả hai dòng trong cặp đều được gắn cờ. Tôi dùng ngưỡng tham chiếu **2 giờ** cho độ trễ và lấy `ghi_nhan_luc` lớn nhất, **29/11/2026 23:25**, làm mốc so sánh vì chưa có thời điểm trích chính thức.
+
+### Bằng chứng theo dòng
+
+Số dòng bắt đầu từ 1 ngay sau tiêu đề. **Chuyến** là tệp chuyến đi, **TT** là tệp thanh toán.
+
+| Tệp và dòng | Kết luận | Chiều | Cột và bằng chứng |
+|---|---|---|---|
+| Chuyến 150, 193, 232, 308 | Nghi vấn | Chính xác | `gia_cuoc_vnd` lần lượt là `105`, `26`, `90`, `107`, đều thuộc đối tác `HK02`. TT 133, 173, 205, 271 ghi cùng giá trị với đơn vị `nghin_VND`. Cần kiểm tra chứng từ và đơn vị tại nguồn. |
+| Chuyến 78, 125, 184, 207, 229, 290 | Lỗi | Đầy đủ | `gia_cuoc_vnd` trống ở sáu chuyến hoàn thành. |
+| Chuyến 98, 109, 119, 321 | Lỗi | Đầy đủ | `tai_xe_id` trống ở bốn chuyến hoàn thành. Cả 334 dòng có trạng thái hoàn thành, kể cả ba dòng viết `hoan thanh`, đều có `ket_thuc_luc`. |
+| Chuyến 39, 129, 287, 336 | Lỗi | Nhất quán | `ket_thuc_luc` trước `dat_luc` lần lượt 12, 29, 38 và 22 phút. |
+| Chuyến 324, 357. TT 286, 316 liên quan | Lỗi ở dòng chuyến | Nhất quán, Hợp lệ | `ket_thuc_luc` lần lượt là `2026-12-29 17:21` và `2026-12-29 19:43`, sau thời điểm ghi nhận của từng chuyến và sau mốc so sánh. Hai thanh toán tương ứng cũng mang các mốc 29/12 này. |
+| Chuyến 38 ↔ TT 34, 96 ↔ 84, 314 ↔ 277 | Nghi vấn | Nhất quán | Cước và thanh toán lần lượt là `84.000 ↔ 103.000`, `115.000 ↔ 98.000`, `142.000 ↔ 132.000` VND. Cần xác nhận hai cột có cùng phạm vi tính tiền. |
+| Chuyến 104 ↔ TT 92, 243 ↔ 215 | Lỗi giá cước, nghi vấn đối soát | Hợp lệ, Nhất quán | Cước là `-103.000` và `-145.000` VND. Thanh toán thành công tương ứng là `103.000` và `145.000` VND. Cần đối chiếu chứng từ và quy ước dấu tại nguồn. |
+| Chuyến 106–108, 110, 114–116, 120, 127, 130, 132–133, 140, 146, 149, 152–154 | Lỗi | Kịp thời | `ghi_nhan_luc` muộn hơn `ket_thuc_luc` từ **26 đến 48 giờ**. |
+| Chuyến 142 và 182, 181 và 222, 298 và 332 | Lỗi | Duy nhất | Ba cặp lặp toàn bộ nội dung, lần lượt mang `chuyen_id` `CX48142`, `CX48181`, `CX48296`. |
+| Chuyến 12, 31, 72, 94, 197 | Lỗi | Hợp lệ | `tai_xe_id` là `TX0041-B` ở hai dòng đầu và `TX0023-B` ở ba dòng sau, sai mẫu `TX` + 4 chữ số. Cần danh mục tài xế để xác minh các mã có hậu tố có chỉ cùng người với mã gốc hay không. |
+| Chuyến 2, 139, 261. Chuyến 136, 155, 248, 265, 354 | Lỗi | Hợp lệ | `trang_thai` là `hoan thanh` ở nhóm đầu. `kenh` là `Doi tac` ở dòng 136, 248 và `app` ở dòng 155, 265, 354. |
+| TT 10, 36, 56, 64, 76, 78, 133, 173, 192, 194, 205, 210, 244, 245, 271 | Lỗi | Hợp lệ | `don_vi` là `nghin_VND`, ngoài quy ước `VND`. Khi quy đổi theo nhãn đơn vị, 11 khoản khớp cước và bốn khoản còn lại là các dòng `HK02` nêu trên. |
+
+**Chưa kiểm được** độ chính xác theo chứng từ, phạm vi tính tiền của các khoản chênh lệch, thời điểm trích chính thức và danh tính tài xế có mã hậu tố. Tệp thanh toán không có ô trống. Có chín chuyến hoàn thành không ghép được với thanh toán trong tệp tuần này. Sáu chuyến là các dòng trống cước nêu trên. Ba chuyến còn lại ở dòng 23, 218 và 341 có cước `0` và mã `FREE100`, cần xác nhận điều kiện miễn cước. Việc đánh giá độ bao phủ thanh toán cần quy tắc nghiệp vụ cho các trường hợp này.

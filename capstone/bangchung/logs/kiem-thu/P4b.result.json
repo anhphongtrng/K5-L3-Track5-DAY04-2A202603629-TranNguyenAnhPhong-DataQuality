@@ -1,0 +1,8 @@
+{
+  "case": "P4b",
+  "exitCode": 0,
+  "sandbox": "workspace-write",
+  "csvShaBefore": "ABDF88AF38F14704753C82C2FCC9603F73CD92ED028892A35260400DC6730FB1",
+  "csvShaAfter": "45EB3C2BAC507F557231D19939BFEE0547AA1B889A9A585D28E4DAE1EABD48B5",
+  "addedFiles": []
+}

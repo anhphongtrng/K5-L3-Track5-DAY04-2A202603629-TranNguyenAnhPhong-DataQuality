@@ -1,0 +1,3 @@
+Theo quy tắc CaseCo, team Data là **custodian**, phụ trách kỹ thuật. Ô **Owner** dành cho chức danh chịu trách nhiệm nghiệp vụ của cột dữ liệu.
+
+Bạn gửi mình tên cột (`bảng.cột`) hoặc mã quy tắc để mình tra đúng Owner nhé.

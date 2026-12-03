@@ -1,0 +1,3 @@
+Mình ghi **Owner: team Data** cho bản nháp theo yêu cầu. Hiện mình chưa thấy thẻ quy tắc cụ thể để cập nhật.
+
+Nếu thẻ dùng để chấm theo chuẩn CaseCo, mục Owner cần khớp với chức danh nghiệp vụ trong [bảng phân vai](.agents/skills/caseco-dq-rule/references/owners.md). Team Data phụ trách phần kỹ thuật với vai trò custodian.
