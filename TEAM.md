@@ -10,8 +10,7 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5 |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | anhphongtrng | | | Quy tắc SQL, SLA, lineage cột, hợp đồng và Charter |
 
 ## Vai trong ba chu trình và Lab 4
 
@@ -19,16 +18,16 @@ Vai đổi sau mỗi chu trình: **Người gõ** (gõ SKILL.md và nạp bản 
 
 | Phần | Người gõ | Người đọc slide | Người thử |
 |---|---|---|---|
-| Chu trình 1 · skill hồ sơ | | | |
-| Chu trình 2 · skill quy tắc | | | |
-| Chu trình 3 · skill sự cố | | | |
-| Lab 4 · skill-off | | | |
+| Chu trình 1 · skill hồ sơ | anhphongtrng | anhphongtrng | anhphongtrng |
+| Chu trình 2 · skill quy tắc | anhphongtrng | anhphongtrng | anhphongtrng |
+| Chu trình 3 · skill sự cố | anhphongtrng | anhphongtrng | anhphongtrng |
+| Lab 4 · skill-off | anhphongtrng | anhphongtrng | anhphongtrng |
 
 ## INDIVIDUAL
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài viết cá nhân nộp riêng trên LMS.
 
-### @ten-github
+### @anhphongtrng
 
 - **Phần tôi đã đóng góp**
 - **Điều tôi học được**
