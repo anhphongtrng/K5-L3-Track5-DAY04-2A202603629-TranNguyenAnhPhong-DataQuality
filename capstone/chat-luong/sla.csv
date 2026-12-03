@@ -1,1 +1,16 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,"≤ 0,5% dòng thiếu mỗi ngày",canh_bao,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, đầu mối đối soát Tài chính"
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,0 dòng âm mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,Steward dữ liệu chuyến đi
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 dòng sai mã mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, Trưởng Data Engineering"
+DQ-R04,chuyen_di.trang_thai,Nhất quán,0 chuyến thiếu mốc kết thúc sử dụng được mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,Steward dữ liệu chuyến đi
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,0 chuyến hoàn thành thiếu mã mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, nhóm Khoa học dữ liệu"
+DQ-R06,chuyen_di.tai_xe_id,Hợp lệ,0 dòng sai định dạng mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, nhóm Khoa học dữ liệu"
+DQ-R07,chuyen_di.kenh,Hợp lệ,0 dòng sai mã kênh mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, Trưởng Marketing"
+DQ-R08,thanh_toan.don_vi,Hợp lệ,0 khoản thu sai hoặc thiếu đơn vị mỗi lô,chan,1,Trưởng khối Tài chính,2,"Steward dữ liệu doanh thu, Trưởng Data Engineering, Giám đốc Kinh doanh"
+DQ-R09,thanh_toan.so_tien,Chính xác,≤ 1000 VND chênh lệch mỗi cặp đủ điều kiện,canh_bao,2,Trưởng khối Tài chính,8,"Steward dữ liệu doanh thu, Steward dữ liệu chuyến đi"
+DQ-R10,chuyen_di.ghi_nhan_luc,Kịp thời,≤ 2 giờ độ trễ mỗi chuyến,canh_bao,3,Trưởng khối Vận hành,24,"Steward dữ liệu chuyến đi, Trưởng Data Engineering"
+DQ-R11,chuyen_di.chuyen_id,Duy nhất,0 bản ghi thừa do trùng khóa mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, Steward dữ liệu doanh thu"
+DQ-R12,chuyen_di.ket_thuc_luc,Kịp thời,0 mốc kết thúc sau thời điểm trích mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, nhóm Khoa học dữ liệu"
+DQ-R13,thanh_toan.thoi_diem,Kịp thời,0 thời điểm thanh toán sau thời điểm trích mỗi lô,cach_ly,2,Trưởng khối Tài chính,8,Steward dữ liệu doanh thu
+DQ-R14,chuyen_di.ket_thuc_luc,Nhất quán,0 chuyến vi phạm thứ tự thời gian mỗi lô,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, nhóm Khoa học dữ liệu"
+DQ-R15,thanh_toan.so_tien,Hợp lệ,0 khoản thu có số tiền thiếu hoặc sai miền mỗi lô,chan,1,Trưởng khối Tài chính,2,"Steward dữ liệu doanh thu, Trưởng Data Engineering, Giám đốc Kinh doanh"
